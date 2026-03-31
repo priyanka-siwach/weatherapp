@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="/weather.js" defer></script>
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Outfit', Arial, sans-serif;
+    }
+
+    body {
+        background: #0d1117;
+        padding: 20px;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        background: #161b22;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #21262d;
+    }
+
+    /* HEADER */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #0d2137 0%, #0a3d62 50%, #1565c0 100%);
+        color: white;
+        padding: 18px 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .header::before {
+        content: '';
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(100,181,246,0.15) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: #e3f2fd;
+    }
+
+    .logo::before {
+        content: '🌤 ';
+    }
+
+    .search-card {
+        display: flex;
+        background: rgba(255,255,255,0.1);
+        padding: 6px 6px 6px 14px;
+        border-radius: 50px;
+        border: 1px solid rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        gap: 6px;
+    }
+
+    .search-card input {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 14px;
+        width: 180px;
+        outline: none;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .search-card input::placeholder {
+        color: rgba(255,255,255,0.5);
+    }
+
+    .search-card button {
+        background: #1565c0;
+        border: none;
+        border-radius: 50px;
+        color: white;
+        padding: 8px 18px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: 'Outfit', sans-serif;
+        transition: background 0.2s;
+    }
+
+    .search-card button:hover {
+        background: #1976d2;
+    }
+
+    .stats {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .stats span {
+        font-size: 13px;
+        color: rgba(255,255,255,0.75);
+        font-weight: 500;
+        position: relative;
+        top: 0;
+        margin-left: 0;
+        background: rgba(255,255,255,0.1);
+        padding: 5px 12px;
+        border-radius: 20px;
+    }
+
+    /* PROFILE */
+    .profileimg {
+        position: relative;
+    }
+
+    .profileimg img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        cursor: pointer;
+        border: 2px solid rgba(255,255,255,0.4);
+        transition: border-color 0.2s;
+    }
+
+    .profileimg img:hover {
+        border-color: #64b5f6;
+    }
+
+    .profileCard {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        width: 210px;
+        background: #1e2530;
+        border-radius: 16px;
+        padding: 20px 16px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        display: none;
+        z-index: 999;
+        border: 1px solid #30363d;
+    }
+
+    .profileCard .card-img {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+        border: 3px solid #1565c0;
+    }
+
+    .profileCard h3 {
+        color: #e6edf3;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .profileCard p {
+        color: #8b949e;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .logout {
+        margin-top: 14px;
+        padding: 9px 28px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        background: #1565c0;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: 'Outfit', sans-serif;
+        transition: background 0.2s;
+    }
+
+    .logout:hover {
+        background: #1976d2;
+    }
+
+    /* BANNER */
+    .container2 {
+        padding: 0;
+    }
+
+    .c1 {
+        position: relative;
+        width: 100%;
+        margin: 0;
+        height: 180px;
+        display: flex;
+        overflow: hidden;
+        color: white;
+        user-select: none;
+    }
+
+    .div1 {
+        background: linear-gradient(135deg, #1a237e, #283593);
+        width: 25%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .div2 {
+        background: linear-gradient(135deg, #006064, #00838f);
+        width: 25%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .div3 {
+        background: linear-gradient(135deg, #4a148c, #6a1b9a);
+        width: 25%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .div4 {
+        background: linear-gradient(135deg, #e65100, #f57c00);
+        width: 25%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .div1 img, .div2 img, .div3 img, .div4 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.25;
+    }
+
+    .common {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.15);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.3) 100%);
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .text-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.5rem;
+        z-index: 4;
+        color: white;
+        text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        white-space: nowrap;
+    }
+
+    .info {
+        position: absolute;
+        bottom: 16px;
+        left: 20px;
+        color: rgba(255,255,255,0.85);
+        font-weight: 500;
+        font-size: 13px;
+        z-index: 5;
+        line-height: 1.6;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    /* MAIN SECTION */
+    .main {
+        display: flex;
+        gap: 24px;
+        padding: 24px;
+        flex-wrap: wrap;
+    }
+
+    .left {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    /* WEATHER CARD */
+    .weather-card {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .weather-card .img {
+        width: 100%;
+        height: 420px;
+        border-radius: 16px;
+        background: linear-gradient(160deg, #0d2137 0%, #0a3d62 40%, #1565c0 80%, #1e88e5 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .weather-card .img::before {
+        content: '';
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, rgba(255,220,80,0.35) 0%, rgba(255,200,30,0.1) 50%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .weather-card .img::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+    }
+
+    .temp {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        color: white;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .temp p {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.7);
+        margin-top: 4px;
+    }
+
+    .temp span {
+        color: rgba(255,255,255,0.5);
+        font-size: 12px;
+    }
+
+    .weath {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .weather h2 {
+        font-size: 50px;
+        font-weight: 600;
+        color: white;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .temperature {
+        display: flex;
+        gap: 30px;
+        align-items: baseline;
+    }
+
+    .temperature h1 {
+        font-size: 25px;
+        font-weight: 700;
+        color: white;
+        line-height: 1;
+        margin-top: 12px;
+        text-shadow: 0 0 30px rgba(100,181,246,0.4);
+    }
+
+    .sunny {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+    }
+
+    .sunnyday {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 8px;
+        padding: 6px 14px;
+        backdrop-filter: blur(4px);
+    }
+
+    .sunnyday p {
+        font-size: 14px;
+        font-weight: 600;
+        color: white;
+        margin: 0;
+    }
+
+    .sunnyday span {
+        font-size: 11px;
+        color: rgba(255,255,255,0.6);
+    }
+
+    .sunny_img img {
+        width: 60px;
+        height: 60px;
+        position: relative;
+        top: 0;
+        filter: drop-shadow(0 0 10px rgba(255,220,0,0.6));
+    }
+
+    .alldetailsdiv {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .hum, .feel, .press {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 8px;
+        padding: 8px 12px;
+    }
+
+    .hum span, .feel span, .press span {
+        color: rgba(255,255,255,0.85) !important;
+        font-size: 12px !important;
+        font-weight: 500;
+    }
+
+    .btn button {
+        padding: 10px 22px;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 50px;
+        margin-top: 16px;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: 'Outfit', sans-serif;
+        cursor: pointer;
+        transition: background 0.2s;
+        backdrop-filter: blur(4px);
+    }
+
+    .btn button:hover {
+        background: rgba(255,255,255,0.25);
+    }
+
+    /* SEARCH CARDS */
+    .search-card1 {
+        background: #1e2530;
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid #30363d;
+    }
+
+    .search-card1 h3 {
+        margin-bottom: 12px;
+        color: #e6edf3;
+        font-size: 15px;
+    }
+
+    .search-card1 input {
+        width: 100%;
+        padding: 10px 14px;
+        margin-top: 8px;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        background: #0d1117;
+        color: #e6edf3;
+        font-family: 'Outfit', sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .search-card1 input:focus {
+        border-color: #1565c0;
+    }
+
+    .search-card1 button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #1565c0;
+        color: white;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        transition: background 0.2s;
+    }
+
+    .search-card1 button:hover {
+        background: #1976d2;
+    }
+
+    /* RIGHT PANEL */
+    .right {
+        flex: 2;
+        min-width: 300px;
+    }
+
+    .right h2 {
+        margin-bottom: 16px;
+        color: #e6edf3;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .rightdiv {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .today h2 {
+        color: #e6edf3;
+    }
+
+    .corner img {
+        width: 28px;
+        height: 28px;
+        opacity: 0.6;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+
+    .corner img:hover {
+        opacity: 1;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 6px;
+    }
+
+    table th {
+        background: transparent;
+        color: #8b949e;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 8px 16px;
+        text-align: left;
+        border-bottom: 1px solid #21262d;
+    }
+
+    table td {
+        padding: 14px 16px;
+        background: #1e2530;
+        border: none;
+        color: #c9d1d9;
+        font-size: 14px;
+    }
+
+    table tr td:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    table tr td:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    table tbody tr:hover td {
+        background: #21262d;
+    }
+
+    table td h3 {
+        color: #e6edf3;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    table td span {
+        color: #8b949e;
+        font-size: 12px;
+    }
+
+    .temp-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: #e6edf3;
+    }
+
+    .temp-cell img {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* HOURLY */
+    .hourly {
+        display: flex;
+        justify-content: space-around;
+        background: #1a1f27;
+        padding: 20px 16px;
+        flex-wrap: wrap;
+        border-top: 1px solid #21262d;
+        gap: 8px;
+    }
+
+    .hour {
+        text-align: center;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #1e2530;
+        border: 1px solid #30363d;
+        transition: all 0.2s;
+        min-width: 70px;
+    }
+
+    .hour:hover {
+        background: #21262d;
+        border-color: #1565c0;
+        transform: translateY(-2px);
+    }
+
+    .hour h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #e6edf3;
+        margin: 6px 0 2px;
+    }
+
+    .hour p {
+        font-size: 12px;
+        color: #8b949e;
+        font-weight: 500;
+    }
+
+    .image img {
+        height: 30px;
+        width: 30px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+        .c1 {
+            height: auto;
+            flex-wrap: wrap;
+        }
+
+        .div1, .div2, .div3, .div4 {
+            width: 50%;
+            height: 100px;
+        }
+
+        .text-center {
+            font-size: 18px;
+            letter-spacing: 0.3rem;
+        }
+
+        .main {
+            flex-direction: column;
+        }
+
+        .right, .left {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding: 10px;
+        }
+
+        .container {
+            border-radius: 12px;
+        }
+
+        .weather-card .img {
+            height: 400px;
+        }
+
+        .container2 {
+            width: 100%;
+        }
+
+        .corner {
+            position: relative;
+            left: 0;
+        }
+
+        .sunnyday {
+            position: relative;
+            left: 0;
+            bottom: 0;
+        }
+
+        .header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .search-card {
+            width: 100%;
+        }
+
+        .search-card input {
+            width: 100%;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .hourly {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            padding: 16px;
+        }
+
+        .hour {
+            min-width: 80px;
+            flex-shrink: 0;
+        }
+
+        .c1 {
+            flex-direction: column;
+            height: auto;
+        }
+
+        .div1, .div2, .div3, .div4 {
+            width: 100%;
+            height: 80px;
+        }
+
+        .text-center {
+            font-size: 16px;
+            letter-spacing: 0.2rem;
+        }
+
+        .temperature {
+            flex-direction: row;
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        table {
+            overflow-x: auto;
+            display: block;
+            white-space: nowrap;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .logo {
+            font-size: 18px;
+        }
+
+        .text-center {
+            font-size: 13px;
+            letter-spacing: 0.15rem;
+        }
+
+        .temperature h1 {
+            font-size: 48px;
+        }
+
+        .btn button {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .search-card1 input {
+            font-size: 14px;
+        }
+
+        .search-card1 button {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<body>
+
+    <div class="profileimg">
+        <div class="profileCard" id="profileCard">
+            <img src="/images/cartoon.jpg" class="card-img">
+            <h3 id="profileName"></h3>
+            <p id="profileEmail"></p>
+            <button class="logout" id="logout">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">SkyPulse</div>
+            <div class="search-card">
+                <input type="text" placeholder="Search City..." class="cityInput search">
+                <button class="searchbtn">Search</button>
+            </div>
+            <div class="stats">
+                <span>326 Posts</span>
+                <span>2456 Friends</span>
+                <div class="profileimg">
+                    <img src="/images/cartoon.jpg" alt="">
+                </div>
+            </div>
+        </header>
+
+        <div class="container2">
+            <div class="c1">
+                <div class="div1">
+                    <img src="/images/images.jpg" alt="">
+                    <div class="common"></div>
+                </div>
+                <div class="div2">
+                    <img src="/images/DIGI5.webp" alt="">
+                    <div class="common"></div>
+                </div>
+                <div class="div3">
+                    <img src="/images/DIGI6.jpg" alt="">
+                    <div class="common"></div>
+                </div>
+                <div class="div4">
+                    <img src="/images/DIGI7.png" alt="">
+                    <div class="common"></div>
+                </div>
+                <div class="overlay"></div>
+                <div class="info">
+                    <div>12 Dec, 2021</div>
+                    <div>London, United Kingdom</div>
+                </div>
+                <div class="text-center">WEATHER FORCAST</div>
+            </div>
+        </div>
+        <div class="main">
+            <div class="left">
+                <div class="weather-card">
+                    <div class="img"></div>
+                    <div class="temp">
+                        <div class="weath">
+                            <div class="weather">
+                                <h2 id="cityname">WEATHER</h2>
+                            </div>
+                        </div>
+                        <div class="temperature">
+                            <h1 id="temp">28°C</h1>
+                        </div>
+                        <div class="sunny">
+                            <div class="sunnyday">
+                                <p>Sunny Day</p>
+                                <span>21 March 2021</span>
+                            </div>
+                            <div class="sunny_img">
+                                <img src="/images/sunimg.png" alt="">
+                            </div>
+                        </div>
+                        <div class="alldetailsdiv">
+                            <div class="hum">
+                                <span id="hum" class="hum" style="color: black;">💧 Humidity: <span id="currhum">78% </span></span>
+                            </div>
+                            <div class="feel">
+                                <span id="feel" class="feel" style="color: black;">🌡 Feels: <span id="currfeel">14.8°</span></span>
+                            </div>
+                            <div class="press">
+                                <span id="press" class="press" style="color: black;">📊 Pressure: <span id="currpress">1012</span></span>
+                            </div>
+                        </div>
+                        <div class="btn">
+                            <button id="currenttime">⏰ 4:45 PM</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="rightdiv">
+                    <div class="today">
+                        <h2>Today's Forecast</h2>
+                    </div>
+                    <div class="corner">
+                        <img src="/images/2img.svg" alt="">
+                        <img src="/images/3img.svg" alt="">
+                    </div>
+                </div>
+                <table>
+                    <tr>
+                        <th>Date</th>
+                        <th>Temp</th>
+                        <th>Description</th>
+                        <th>Humidity</th>
+                        <th>Rain</th>
+                    </tr>
+                    <tr>
+                        <td><h3>Thu</h3><span>38/06</span></td>
+                        <td class="temp-cell"><img src="/images/sunimg.png">33°C</td>
+                        <td>Considerable clouds</td>
+                        <td>79%</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td><h3>Fri</h3><span>39/06</span></td>
+                        <td class="temp-cell"><img src="/images/1img.svg">35°C</td>
+                        <td>Partly cloudy</td>
+                        <td>65%</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td><h3>Sat</h3><span>40/06</span></td>
+                        <td class="temp-cell"><img src="/images/3img.svg">31°C</td>
+                        <td>Sunny</td>
+                        <td>50%</td>
+                        <td>5%</td>
+                    </tr>
+                    <tr>
+                        <td><h3>Sun</h3><span>41/06</span></td>
+                        <td class="temp-cell"><img src="/images/2img.svg">34°C</td>
+                        <td>Light showers</td>
+                        <td>70%</td>
+                        <td>30%</td>
+                    </tr>
+                    <tr>
+                        <td><h3>Mon</h3><span>42/06</span></td>
+                        <td class="temp-cell"><img src="/images/3img.svg">32°C</td>
+                        <td>Thunderstorms</td>
+                        <td>85%</td>
+                        <td>50%</td>
+                    </tr>
+                    <tr>
+                        <td><h3>Tue</h3><span>43/06</span></td>
+                        <td class="temp-cell"><img src="/images/1img.svg">36°C</td>
+                        <td>Overcast</td>
+                        <td>60%</td>
+                        <td>15%</td>
+                    </tr>
+                    <tr>
+                        <td><h3>Wed</h3><span>44/06</span></td>
+                        <td class="temp-cell"><img src="/images/2img.svg">30°C</td>
+                        <td>Clear skies</td>
+                        <td>55%</td>
+                        <td>0%</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <section class="hourly">
+            <div class="hour">
+                <div class="image"><img src="/images/sunimg.png" alt=""></div>
+                <h3>22°</h3>
+                <p>5 AM</p>
+            </div>
+            <div class="hour">
+                <div class="image"><img src="/images/2img.svg" alt=""></div>
+                <h3>20°</h3>
+                <p>6 AM</p>
+            </div>
+            <div class="hour">
+                <div class="image"><img src="/images/1img.svg" alt=""></div>
+                <h3>18°</h3>
+                <p>7 AM</p>
+            </div>
+            <div class="hour">
+                <div class="image"><img src="/images/3img.svg" alt=""></div>
+                <h3>22°</h3>
+                <p>8 AM</p>
+            </div>
+            <div class="hour">
+                <div class="image"><img src="/images/2img.svg" alt=""></div>
+                <h3>25°</h3>
+                <p>9 AM</p>
+            </div>
+            <div class="hour">
+                <div class="image"><img src="/images/3img.svg" alt=""></div>
+                <h3>26°</h3>
+                <p>10 AM</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
